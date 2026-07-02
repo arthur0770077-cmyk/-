@@ -1,0 +1,194 @@
+[
+  {
+    "review_id": "REV-65D7C335",
+    "task_id": "CASE-6A4546F5",
+    "case_no": "病历复核-20260702-8666",
+    "patient": {
+      "name": "王先生",
+      "age": 45,
+      "sex": "男",
+      "symptoms": "近期熬夜，偶有乏力，无胸痛呼吸困难"
+    },
+    "risk_level": "high",
+    "risk_score": 8,
+    "red_flags": [],
+    "status": "待医生复核",
+    "created_at": "2026-07-02T19:26:18",
+    "review_reason": "高风险或低置信度结果需医生复核",
+    "summary": "丙氨酸氨基转移酶 86.0U/L(high)；天门冬氨酸氨基转移酶 62.0U/L(high)；总胆红素 24.8umol/L(high)；空腹血糖 7.2mmol/L(high)；糖化血红蛋白 6.6%(high)",
+    "patient_context": {
+      "symptoms": "近期熬夜，偶有乏力，无胸痛呼吸困难",
+      "raw_text": "WBC 白细胞计数 7.8 10^9/L\nHGB 血红蛋白 151 g/L\nPLT 血小板计数 260 10^9/L\nALT 谷丙转氨酶 86 U/L ↑\nAST 谷草转氨酶 62 U/L ↑\nTBIL 总胆红素 24.8 umol/L ↑\nFPG 空腹血糖 7.2 mmol/L ↑\nHbA1c 糖化血红蛋白 6.6 % ↑\nCREA 肌酐 92 umol/L",
+      "unparsed_lines": []
+    },
+    "all_items": [
+      {
+        "code": "WBC",
+        "name": "白细胞计数",
+        "value": 7.8,
+        "unit": "10^9/L",
+        "reference": "3.5 - 9.5 10^9/L",
+        "status": "normal",
+        "severity": 0,
+        "message": "白细胞计数在参考范围内，本次样例未提示该指标异常。",
+        "source": "课程知识库：常规血液检查解释模板"
+      },
+      {
+        "code": "HGB",
+        "name": "血红蛋白",
+        "value": 151.0,
+        "unit": "g/L",
+        "reference": "120.0 - 160.0 g/L",
+        "status": "normal",
+        "severity": 0,
+        "message": "血红蛋白在参考范围内，本次样例未提示该指标异常。",
+        "source": "课程知识库：贫血筛查解释模板"
+      },
+      {
+        "code": "PLT",
+        "name": "血小板计数",
+        "value": 260.0,
+        "unit": "10^9/L",
+        "reference": "125.0 - 350.0 10^9/L",
+        "status": "normal",
+        "severity": 0,
+        "message": "血小板计数在参考范围内，本次样例未提示该指标异常。",
+        "source": "课程知识库：凝血风险解释模板"
+      },
+      {
+        "code": "ALT",
+        "name": "丙氨酸氨基转移酶",
+        "value": 86.0,
+        "unit": "U/L",
+        "reference": "0.0 - 40.0 U/L",
+        "status": "high",
+        "severity": 2,
+        "message": "ALT升高提示肝细胞受损可能，常见影响因素包括脂肪肝、饮酒、药物、病毒感染等；明显升高应由医生评估。",
+        "source": "课程知识库：肝功能解释模板"
+      },
+      {
+        "code": "AST",
+        "name": "天门冬氨酸氨基转移酶",
+        "value": 62.0,
+        "unit": "U/L",
+        "reference": "0.0 - 40.0 U/L",
+        "status": "high",
+        "severity": 2,
+        "message": "AST升高可见于肝细胞损伤、肌肉损伤等情况；需要与ALT、胆红素、肌酸激酶等指标一起分析。",
+        "source": "课程知识库：肝功能解释模板"
+      },
+      {
+        "code": "TBIL",
+        "name": "总胆红素",
+        "value": 24.8,
+        "unit": "umol/L",
+        "reference": "3.4 - 20.5 umol/L",
+        "status": "high",
+        "severity": 1,
+        "message": "总胆红素升高可能与肝胆疾病、溶血或胆汁排泄异常有关；如伴皮肤巩膜黄染、尿色加深，应尽快就医。",
+        "source": "课程知识库：肝胆功能解释模板"
+      },
+      {
+        "code": "FPG",
+        "name": "空腹血糖",
+        "value": 7.2,
+        "unit": "mmol/L",
+        "reference": "3.9 - 6.1 mmol/L",
+        "status": "high",
+        "severity": 2,
+        "message": "空腹血糖升高提示糖代谢异常可能，需结合是否空腹、糖化血红蛋白和医生建议判断。",
+        "source": "课程知识库：糖代谢解释模板"
+      },
+      {
+        "code": "HBA1C",
+        "name": "糖化血红蛋白",
+        "value": 6.6,
+        "unit": "%",
+        "reference": "4.0 - 6.0 %",
+        "status": "high",
+        "severity": 1,
+        "message": "糖化血红蛋白升高提示近2到3个月平均血糖偏高，建议结合空腹血糖和医生建议进行糖代谢评估。",
+        "source": "课程知识库：糖代谢解释模板"
+      },
+      {
+        "code": "CREA",
+        "name": "肌酐",
+        "value": 92.0,
+        "unit": "umol/L",
+        "reference": "44.0 - 106.0 umol/L",
+        "status": "normal",
+        "severity": 0,
+        "message": "肌酐在参考范围内，本次样例未提示该指标异常。",
+        "source": "课程知识库：肾功能解释模板"
+      }
+    ],
+    "abnormal_items": [
+      {
+        "code": "ALT",
+        "name": "丙氨酸氨基转移酶",
+        "value": 86.0,
+        "unit": "U/L",
+        "status": "high",
+        "severity": 2,
+        "message": "ALT升高提示肝细胞受损可能，常见影响因素包括脂肪肝、饮酒、药物、病毒感染等；明显升高应由医生评估。"
+      },
+      {
+        "code": "AST",
+        "name": "天门冬氨酸氨基转移酶",
+        "value": 62.0,
+        "unit": "U/L",
+        "status": "high",
+        "severity": 2,
+        "message": "AST升高可见于肝细胞损伤、肌肉损伤等情况；需要与ALT、胆红素、肌酸激酶等指标一起分析。"
+      },
+      {
+        "code": "TBIL",
+        "name": "总胆红素",
+        "value": 24.8,
+        "unit": "umol/L",
+        "status": "high",
+        "severity": 1,
+        "message": "总胆红素升高可能与肝胆疾病、溶血或胆汁排泄异常有关；如伴皮肤巩膜黄染、尿色加深，应尽快就医。"
+      },
+      {
+        "code": "FPG",
+        "name": "空腹血糖",
+        "value": 7.2,
+        "unit": "mmol/L",
+        "status": "high",
+        "severity": 2,
+        "message": "空腹血糖升高提示糖代谢异常可能，需结合是否空腹、糖化血红蛋白和医生建议判断。"
+      },
+      {
+        "code": "HBA1C",
+        "name": "糖化血红蛋白",
+        "value": 6.6,
+        "unit": "%",
+        "status": "high",
+        "severity": 1,
+        "message": "糖化血红蛋白升高提示近2到3个月平均血糖偏高，建议结合空腹血糖和医生建议进行糖代谢评估。"
+      }
+    ],
+    "proposed_followup": {
+      "follow_id": "FU-17A8E222",
+      "title": "一周内完成医生复核或复查",
+      "priority": "高",
+      "due_date": "2026-07-09",
+      "questions": [
+        "是否已线下就诊或咨询医生？",
+        "是否出现新的不适症状？",
+        "是否完成复查或准备复查？"
+      ],
+      "owner": "王先生",
+      "status": "待提醒"
+    },
+    "doctor_review": {
+      "risk_level": "high",
+      "decision": "需要复核",
+      "due_date": "2026-07-09",
+      "tests": "肝功能复查、空腹血糖/HbA1c复查",
+      "opinion": "",
+      "patient_message": ""
+    }
+  }
+]

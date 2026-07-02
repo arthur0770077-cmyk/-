@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>检验/体检报告解读与复诊随访智能体</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section id="portal-screen" class="portal-screen">
+        <div class="portal-copy">
+          <div class="brand-mark">检</div>
+          <h1>检验/体检报告解读与复诊随访智能体</h1>
+          <p>请选择使用端口进入对应工作界面。</p>
+        </div>
+        <div class="portal-options" aria-label="端口选择">
+          <button class="portal-card" data-enter-role="patient">
+            <span>患者端</span>
+            <strong>帮你把体检/检验报告整理成可读解释，并提醒何时复查、哪些情况需要医生确认</strong>
+          </button>
+          <button class="portal-card" data-enter-role="doctor">
+            <span>医生端</span>
+            <strong>帮你快速查看患者指标、异常原因和系统建议，再形成可追踪的复核意见</strong>
+          </button>
+        </div>
+      </section>
+
+      <section id="app-shell" class="app-shell hidden">
+        <header class="app-header">
+          <div class="brand-line">
+            <div class="brand-mark">检</div>
+            <div>
+              <h1>检验/体检报告解读与复诊随访智能体</h1>
+              <p id="role-subtitle">课程设计可运行原型</p>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button id="switch-role-btn" class="icon-button" title="切换端口" aria-label="切换端口">⇄</button>
+            <button id="settings-btn" class="icon-button" title="资料与结构图" aria-label="资料与结构图">⚙</button>
+          </div>
+        </header>
+
+        <section id="patient-interface" class="role-interface">
+          <section class="toolbar-panel">
+            <label>
+              样例报告
+              <select id="sample-select"></select>
+            </label>
+            <label>
+              姓名
+              <input id="patient-name" />
+            </label>
+            <label>
+              年龄
+              <input id="patient-age" type="number" />
+            </label>
+            <label>
+              性别
+              <select id="patient-sex"><option>男</option><option>女</option></select>
+            </label>
+            <label class="wide">
+              症状/病史
+              <input id="patient-symptoms" />
+            </label>
+          </section>
+
+          <section class="workbench-grid">
+            <section class="panel upload-panel">
+              <div class="section-head">
+                <div>
+                  <h2>报告图片识别</h2>
+                  <p>图片走本地 OCR；PDF 优先提取文本层，扫描 PDF 再渲染成图片识别。</p>
+                </div>
+                <span id="ocr-status" class="mini-status">检测中</span>
+              </div>
+              <label class="upload-box" for="report-image-input">
+                <input id="report-image-input" type="file" accept="image/*,.pdf,application/pdf" />
+                <div id="image-preview" class="image-preview">
+                  <strong>选择报告图片</strong>
+                  <span>支持 JPG / PNG / PDF 报告</span>
+                </div>
+              </label>
+              <div id="ocr-detail" class="inline-note">正在检测本地 OCR 引擎。</div>
+              <div class="button-row">
+                <button id="ocr-btn" class="primary">识别图片并填入表格</button>
+                <button id="sample-fill-btn">载入样例表格</button>
+              </div>
+              <section id="ocr-review" class="ocr-review hidden">
+                <div class="section-head compact-head">
+                  <div>
+                    <h3>识别原文校对</h3>
+                    <p>OCR 可能受拍照角度、表格线和字体影响，请先核对再用于分析。</p>
+                  </div>
+                  <span id="ocr-confidence" class="mini-status">待校对</span>
+                </div>
+                <textarea id="ocr-raw-text" rows="7" spellcheck="false"></textarea>
+                <div class="button-row end">
+                  <button id="apply-ocr-text-btn">按校对文本重建表格</button>
+                </div>
+              </section>
+            </section>
+
+            <section class="panel table-panel">
+              <div class="section-head">
+                <div>
+                  <h2>结构化指标表</h2>
+                  <p>文字录入也以表格方式完成，便于人工确认和修改。</p>
+                </div>
+                <button id="add-row-btn">新增指标</button>
+              </div>
+              <div class="table-wrap">
+                <table class="metric-table">
+                  <thead>
+                    <tr>
+                      <th>指标名称/缩写</th>
+                      <th>结果</th>
+                      <th>单位</th>
+                      <th>异常</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="metric-table-body"></tbody>
+                </table>
+              </div>
+              <div class="button-row end">
+                <button id="analyze-btn" class="primary">生成报告解读与复诊建议</button>
+                <button id="clear-btn">清空录入</button>
+              </div>
+            </section>
+          </section>
+
+          <section class="patient-result-grid">
+            <section class="panel result-panel">
+              <div class="section-head">
+                <div>
+                  <h2>解读结果</h2>
+                  <p>风险分层、指标解释、医生审核触发与复诊计划在这里集中展示。</p>
+                </div>
+                <span id="task-id" class="mini-status">待分析</span>
+              </div>
+              <div id="risk-summary" class="empty-state">等待分析结果</div>
+              <div id="handoff-summary" class="handoff-summary hidden"></div>
+              <div id="explanations" class="result-table-wrap"></div>
+              <div id="safety-boundary" class="safety-boundary hidden"></div>
+            </section>
+
+            <section class="panel patient-followup">
+              <div class="section-head">
+                <div>
+                  <h2>复诊随访</h2>
+                  <p>按随访问题提交反馈，医生端可查看反馈状态和逾期情况。</p>
+                </div>
+              </div>
+              <div id="followup-list" class="task-grid"></div>
+            </section>
+
+            <section class="panel history-panel">
+              <div class="section-head">
+                <div>
+                  <h2>历史趋势</h2>
+                  <p>展示同一患者历次报告的风险等级和异常指标变化。</p>
+                </div>
+              </div>
+              <div id="history-list" class="history-list"></div>
+            </section>
+          </section>
+        </section>
+
+        <section id="doctor-interface" class="role-interface hidden">
+          <section class="panel doctor-panel">
+            <div class="section-head">
+              <div>
+                <h2>医生复核工作台</h2>
+                <p>医生可调整风险判断、复查项目、随访日期和患者说明。</p>
+              </div>
+              <button id="refresh-reviews" class="icon-button" title="刷新审核任务" aria-label="刷新审核任务">↻</button>
+            </div>
+            <div id="review-list" class="review-list"></div>
+          </section>
+          <section class="panel doctor-followup-panel">
+            <div class="section-head">
+              <div>
+                <h2>随访与逾期提醒</h2>
+                <p>医生可查看患者反馈、未反馈任务和逾期状态，用于调整复查计划。</p>
+              </div>
+            </div>
+            <div id="doctor-followup-list" class="task-grid"></div>
+          </section>
+          <section id="patient-detail-panel" class="panel detail-panel hidden">
+            <div class="section-head">
+              <div>
+                <h2>患者指标与情况详情</h2>
+                <p>展示患者基本情况、全部识别指标、异常解释和原始报告文本。</p>
+              </div>
+              <button id="detail-close-btn" class="icon-button" title="关闭详情" aria-label="关闭详情">×</button>
+            </div>
+            <div id="patient-detail-content"></div>
+          </section>
+        </section>
+
+        <div id="settings-backdrop" class="settings-backdrop hidden"></div>
+        <aside id="settings-panel" class="settings-panel hidden" aria-label="资料与结构图">
+          <header>
+            <div>
+              <h2>资料与结构图</h2>
+              <p>数据依据和 UML 图不占用主工作界面。</p>
+            </div>
+            <button id="settings-close-btn" class="icon-button" title="关闭" aria-label="关闭">×</button>
+          </header>
+          <div class="settings-tabs">
+            <button class="settings-tab active" data-settings-view="datasets">数据依据</button>
+            <button class="settings-tab" data-settings-view="diagram">UML 图</button>
+            <button class="settings-tab" data-settings-view="audit">审计日志</button>
+          </div>
+          <section id="settings-datasets" class="settings-view active">
+            <div id="dataset-list" class="dataset-grid"></div>
+          </section>
+          <section id="settings-diagram" class="settings-view">
+            <div class="diagram-frame">
+              <img src="/assets/dataflow.svg" alt="智能体数据流 UML 活动图" />
+            </div>
+          </section>
+          <section id="settings-audit" class="settings-view">
+            <div id="audit-list" class="audit-list"></div>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
